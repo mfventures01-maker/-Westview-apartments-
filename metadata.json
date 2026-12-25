@@ -1,0 +1,6 @@
+{
+  "name": "Westview Luxury Apartments",
+  "description": "Private apartment QR routing and configurable food & drinks menu for Westview Luxury Apartments, Sapele, Delta State, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

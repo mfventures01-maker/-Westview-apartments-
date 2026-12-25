@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF8F4;
+  --color-offwhite: #F3EFE7;
+  --color-champagne: #E8DFCE;
+  --color-sand: #D9CEB8;
+  --color-forest: #163026;
+  --color-forest-soft: #214436;
+  --color-forest-deep: #0F221B;
+  --color-charcoal: #1D211F;
+  --color-muted: #5C605D;
+  --color-gold: #9A7D43;
+  --color-gold-light: #B89D63;
+  --color-hairline: rgba(22, 48, 38, 0.12);
+  --color-hairline-strong: rgba(22, 48, 38, 0.24);
+  --color-danger: #8E2C28;
+  --color-warning: #8A5D18;
+  --color-success: #1D5740;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial architectural placeholder surface for unconfigured photography slots */
+.westview-architectural-frame {
+  background-color: #EFEAE0;
+  background-image:
+    linear-gradient(135deg, rgba(22, 48, 38, 0.04) 0%, rgba(154, 125, 67, 0.06) 50%, rgba(22, 48, 38, 0.03) 100%),
+    linear-gradient(to right, rgba(22, 48, 38, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 48, 38, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.westview-forest-frame {
+  background-color: #163026;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(154, 125, 67, 0.16), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.03) 0%, rgba(15, 34, 27, 0.4) 100%);
+}
