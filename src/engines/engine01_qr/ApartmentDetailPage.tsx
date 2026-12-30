@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BedDouble, Phone, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BedDouble, MessageCircle, Phone, Users } from 'lucide-react';
 import React, { useState } from 'react';
 import { MediaFrame } from '../../components/MediaFrame';
 import { formatNgnPrice } from '../../services/api';
@@ -28,6 +28,13 @@ export const ApartmentDetailPage: React.FC<ApartmentDetailPageProps> = ({
   const photos = apartment.photos || [];
   const mainPhoto = photos[activePhotoIdx] || photos[0] || null;
   const aptQuery = `?apt=${encodeURIComponent(apartment.qrId)}`;
+  const whatsappMessage = [
+    "Hello Westview Apartments,",
+    "I am contacting you from the QR welcome page for " + apartment.name + " (Apartment " + apartment.number + ", " + apartment.qrId + ").",
+    "I would like assistance with my booking and payment.",
+    "Please share the confirmed amount and official payment instructions."
+  ].join(" ");
+  const paymentWhatsAppUrl = `https://wa.me/2347032359085?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="bg-[#FAF8F4]">
@@ -71,6 +78,33 @@ export const ApartmentDetailPage: React.FC<ApartmentDetailPageProps> = ({
           </div>
         </div>
       </div>
+
+      {/* QR welcome: apartment identity is resolved from the verified QR token */}
+      {isFromQrScan && (
+        <section className="border-b border-[#163026]/10 bg-[#163026] text-[#FAF8F4]">
+          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D5BD83]">
+              Westview digital welcome
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-medium sm:text-4xl">
+              Welcome to {apartment.name}
+            </h1>
+            <p className="mt-2 text-sm text-[#FAF8F4]/80">
+              You are connected to Apartment {apartment.number}. Your QR code has identified this residence.
+              Explore your stay, browse food and drinks, or contact our team for booking and payment assistance.
+            </p>
+            <a
+              href={paymentWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#D5BD83] px-5 py-3 text-sm font-semibold text-[#163026] transition-colors hover:bg-[#E5D5AE]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Booking &amp; Payment on WhatsApp
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* Main Split Header */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -185,6 +219,15 @@ export const ApartmentDetailPage: React.FC<ApartmentDetailPageProps> = ({
                 <span>Browse Food &amp; Drinks Menu</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
+              <a
+                href={paymentWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[48px] w-full items-center justify-between border border-[#1D7A4B] bg-[#EAF5EE] px-5 py-3 text-sm font-semibold text-[#145C37] transition-colors hover:bg-[#DCEFE2]"
+              >
+                <span>Booking &amp; Payment Assistance via WhatsApp</span>
+                <MessageCircle className="h-4 w-4" />
+              </a>
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
